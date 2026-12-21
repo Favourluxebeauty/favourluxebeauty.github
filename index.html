@@ -1,8 +1,963 @@
-<div class="gallery-grid">
-  <img src="./nail1.jpg.JPG" alt="Nail design">
-  <img src="./nail2.jpg.JPG" alt="Nail art">
-  <img src="./lash1.jpg.JPG" alt="Lash application">
-  <img src="./lash2.jpg.JPG" alt="Lash style">
-  <img src="./pedicure1.jpg.JPG" alt="Pedicure">
-  <img src="./pedicure2.jpg.JPG" alt="Pedicure care">
-</div>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Favour Luxe Beauty offers professional nail services, lash applications and pedicures in Lagos, Nigeria.">
+<title>Favour Luxe Beauty | Elegance in Every Stroke</title>
+
+<style>
+:root {
+    --burgundy: #401c30;
+    --wine: #652e49;
+    --nude: #f7eee9;
+    --gold: #c7a46a;
+    --cream: #fffaf6;
+    --text: #352b30;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: var(--cream);
+    color: var(--text);
+    line-height: 1.7;
+}
+
+header {
+    background: var(--burgundy);
+    color: white;
+    padding: 18px 6%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.logo {
+    font-size: 21px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 17px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-size: 13px;
+}
+
+nav a:hover {
+    color: var(--gold);
+}
+
+section {
+    padding: 70px 7%;
+}
+
+.hero {
+    min-height: 540px;
+    background:
+    linear-gradient(rgba(48,20,37,.75), rgba(48,20,37,.75)),
+    url("images/hero.jpg") center/cover;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    color: white;
+    padding: 60px 7%;
+}
+
+.hero-content {
+    max-width: 750px;
+}
+
+.hero h1 {
+    font-size: clamp(35px, 6vw, 58px);
+    line-height: 1.2;
+    margin-bottom: 20px;
+}
+
+.hero p {
+    font-size: 17px;
+    margin-bottom: 20px;
+}
+
+.tagline {
+    color: var(--gold);
+    font-style: italic;
+    font-size: 19px;
+}
+
+.btn {
+    display: inline-block;
+    background: var(--gold);
+    color: var(--burgundy);
+    padding: 13px 25px;
+    border: none;
+    border-radius: 4px;
+    text-decoration: none;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.btn:hover {
+    background: white;
+}
+
+.section-title {
+    text-align: center;
+    color: var(--burgundy);
+    font-size: 30px;
+    margin-bottom: 12px;
+}
+
+.section-subtitle {
+    text-align: center;
+    max-width: 650px;
+    margin: 0 auto 40px;
+    color: #786b72;
+}
+
+.about {
+    max-width: 850px;
+    margin: auto;
+    text-align: center;
+}
+
+.about p {
+    margin-bottom: 18px;
+}
+
+.services {
+    background: var(--nude);
+}
+
+.category {
+    margin-bottom: 48px;
+}
+
+.category h3 {
+    color: var(--wine);
+    font-size: 23px;
+    margin-bottom: 20px;
+}
+
+.service-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+}
+
+.service-card {
+    background: white;
+    padding: 24px;
+    border-radius: 8px;
+    border-bottom: 3px solid var(--gold);
+    box-shadow: 0 4px 15px rgba(0,0,0,.04);
+    transition: .3s;
+}
+
+.service-card:hover {
+    transform: translateY(-4px);
+}
+
+.service-card h4 {
+    color: var(--burgundy);
+    font-size: 17px;
+    margin-bottom: 10px;
+}
+
+.service-card p {
+    font-size: 14px;
+    color: #71646b;
+}
+
+.price {
+    color: var(--wine);
+    font-weight: bold;
+    font-size: 18px;
+    margin-top: 13px;
+}
+
+.gallery {
+    background: white;
+}
+
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 20px;
+}
+
+.gallery-item {
+    text-align: center;
+}
+
+.gallery-item img {
+    width: 100%;
+    height: 260px;
+    object-fit: cover;
+    border-radius: 8px;
+    background: var(--nude);
+}
+
+.gallery-item p {
+    color: var(--burgundy);
+    font-weight: bold;
+    margin-top: 10px;
+}
+
+.testimonials {
+    background: var(--nude);
+    text-align: center;
+}
+
+.testimonial-content {
+    max-width: 650px;
+    margin: auto;
+    background: white;
+    padding: 35px;
+    border-radius: 8px;
+}
+
+.testimonial-content p {
+    margin-bottom: 20px;
+}
+
+.booking {
+    background: white;
+}
+
+.booking-form {
+    max-width: 650px;
+    margin: auto;
+    background: var(--cream);
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 5px 20px rgba(0,0,0,.06);
+}
+
+.booking-form label {
+    display: block;
+    margin: 17px 0 7px;
+    color: var(--burgundy);
+    font-weight: bold;
+}
+
+.booking-form input,
+.booking-form select,
+.booking-form textarea {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #ded0d7;
+    border-radius: 5px;
+    background: white;
+    font-size: 15px;
+    font-family: inherit;
+}
+
+.booking-form textarea {
+    min-height: 100px;
+    resize: vertical;
+}
+
+.booking-notice {
+    background: var(--nude);
+    border-left: 4px solid var(--gold);
+    padding: 17px;
+    margin-top: 22px;
+    font-size: 14px;
+}
+
+.booking-form button {
+    width: 100%;
+    margin-top: 22px;
+    font-size: 15px;
+}
+
+.contact {
+    background: var(--nude);
+    text-align: center;
+}
+
+.contact p {
+    margin: 12px 0;
+}
+
+.contact a {
+    color: var(--wine);
+    text-decoration: none;
+}
+
+.contact .btn {
+    color: var(--burgundy);
+    margin-top: 15px;
+}
+
+footer {
+    background: var(--burgundy);
+    color: white;
+    text-align: center;
+    padding: 35px 15px;
+}
+
+footer p {
+    margin: 7px 0;
+    font-size: 14px;
+}
+
+footer .tagline {
+    margin: 8px 0;
+}
+
+.whatsapp-float {
+    position: fixed;
+    bottom: 20px;
+    right: 18px;
+    background: #25D366;
+    color: white;
+    text-decoration: none;
+    padding: 13px 19px;
+    border-radius: 30px;
+    font-weight: bold;
+    z-index: 100;
+    box-shadow: 0 3px 12px rgba(0,0,0,.2);
+}
+
+@media(max-width: 650px) {
+    header {
+        justify-content: center;
+        text-align: center;
+    }
+
+    nav {
+        justify-content: center;
+    }
+
+    .hero {
+        min-height: 450px;
+    }
+
+    section {
+        padding: 55px 5%;
+    }
+
+    .booking-form {
+        padding: 20px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+
+<header>
+    <div class="logo">FAVOUR LUXE BEAUTY</div>
+
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#services">Services</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#testimonials">Reviews</a>
+        <a href="#booking">Booking</a>
+        <a href="#contact">Contact</a>
+    </nav>
+</header>
+
+<!-- HOME -->
+
+<section class="hero" id="home">
+    <div class="hero-content">
+
+        <p class="tagline">Elegance in every stroke ✨</p>
+
+        <h1>Beauty, Elegance & Excellence</h1>
+
+        <p>
+            Discover beautiful nail designs, flawless lash
+            applications and refreshing pedicure experiences.
+            Your beauty, our passion.
+        </p>
+
+        <a href="#booking" class="btn">Book an Appointment</a>
+
+    </div>
+</section>
+
+<!-- ABOUT -->
+
+<section id="about">
+
+    <h2 class="section-title">About Favour Luxe Beauty</h2>
+
+    <p class="section-subtitle">
+        Beauty is in the details. Excellence is in our service.
+    </p>
+
+    <div class="about">
+
+        <p>
+            Welcome to Favour Luxe Beauty, a beauty brand dedicated
+            to creativity, elegance and exceptional beauty care.
+        </p>
+
+        <p>
+            We specialise in professional nail services, lash
+            applications and pedicures, delivering beautiful,
+            carefully finished results that complement your
+            individual style.
+        </p>
+
+        <p>
+            Our commitment is to quality, customer satisfaction,
+            attention to detail and making every client feel
+            confident and appreciated.
+        </p>
+
+        <p class="tagline">Elegance in every stroke ✨</p>
+
+    </div>
+</section>
+
+<!-- SERVICES -->
+
+<section class="services" id="services">
+
+    <h2 class="section-title">Our Services & Price List</h2>
+
+    <p class="section-subtitle">
+        Explore our services and choose the perfect beauty
+        experience for yourself.
+    </p>
+
+    <!-- NAIL SERVICES -->
+
+    <div class="category">
+
+        <h3>💅 NAIL SERVICES</h3>
+
+        <div class="service-grid">
+
+            <div class="service-card">
+                <h4>Custom Detailed Sets</h4>
+                <p>Personalised nail sets featuring detailed artwork and customised designs.</p>
+                <div class="price">₦20,000</div>
+            </div>
+
+            <div class="service-card">
+                <h4>Nail Art Design</h4>
+                <p>Artistic nail designs created to add personality and beauty to your nails.</p>
+                <div class="price">₦10,000</div>
+            </div>
+
+            <div class="service-card">
+                <h4>Complex Nail Art for Males</h4>
+                <p>Detailed and creative nail art designs for males.</p>
+                <div class="price">₦6,000</div>
+            </div>
+
+            <div class="service-card">
+                <h4>Plain Gel Polish Sets</h4>
+                <p>Simple, neat and glossy gel polish applications.</p>
+                <div class="price">₦6,000</div>
+            </div>
+
+            <div class="service-card">
+                <h4>Simple Nail Art for Males</h4>
+                <p>Minimal and stylish nail art designs for males.</p>
+                <div class="price">₦4,000</div>
+            </div>
+
+            <div class="service-card">
+                <h4>Male Manicure</h4>
+                <p>Professional nail grooming and hand care.</p>
+                <div class="price">₦3,000</div>
+            </div>
+
+            <div class="service-card">
+                <h4>French Tips Set</h4>
+                <p>Timeless French tips with a clean and elegant finish.</p>
+                <div class="price">₦8,000</div>
+            </div>
+
+            <div class="service-card">
+                <h4>Acrylic Simple Design</h4>
+                <p>Beautiful acrylic nail extensions with simple designs.</p>
+                <div class="price">₦14,000</div>
+            </div>
+
+            <div class="service-card">
+                <h4>Luxury Charm Set</h4>
+                <p>Luxury nail designs enhanced with decorative charms.</p>
+                <div class="price">₦11,500</div>
+            </div>
+
+            <div class="service-card">
+                <h4>Nail Remover & Nail Treatment</h4>
+                <p>Careful removal of existing nail products with attention to natural nail care.</p>
+                <div class="price">₦2,000</div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- PEDICURE -->
+
+    <div class="category">
+
+        <h3>🦶 PEDICURE SERVICES</h3>
+
+        <div class="service-grid">
+
+            <div class="service-card">
+                <h4>Basic Pedicure</h4>
+                <p>Essential foot grooming, nail care and a refreshing pedicure experience.</p>
+                <div class="price">₦8,000</div>
+            </div>
+
+            <div class="service-card">
+                <h4>Gel Pedicure</h4>
+                <p>Professional pedicure finished with beautiful, glossy gel polish.</p>
+                <div class="price">₦11,000</div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- LASHES -->
+
+    <div class="category">
+
+        <h3>👁 LASH SERVICES</h3>
+
+        <div class="service-grid">
+
+            <div class="service-card">
+                <h4>Classic Set</h4>
+                <p>A simple and natural-looking lash enhancement for everyday elegance.</p>
+                <div class="price">₦3,000</div>
+            </div>
+
+            <div class="service-card">
+                <h4>Cat-Eye Cluster Lashes</h4>
+                <p>An elongated lash style that creates a beautiful lifted eye appearance.</p>
+                <div class="price">₦4,000</div>
+            </div>
+
+            <div class="service-card">
+                <h4>Wispy Set</h4>
+                <p>Soft, fluttery lashes with beautifully defined spikes.</p>
+                <div class="price">₦5,500</div>
+            </div>
+
+            <div class="service-card">
+                <h4>Anime Set</h4>
+                <p>A stylish lash look featuring defined anime-inspired spikes.</p>
+                <div class="price">₦6,000</div>
+            </div>
+
+            <div class="service-card">
+                <h4>Hybrid Cluster Lashes</h4>
+                <p>A combination of natural and fuller lash effects.</p>
+                <div class="price">₦7,000</div>
+            </div>
+
+            <div class="service-card">
+                <h4>Volume Cluster Lashes</h4>
+                <p>Fuller and more dramatic lashes for a glamorous appearance.</p>
+                <div class="price">₦10,000</div>
+            </div>
+
+        </div>
+    </div>
+
+</section>
+
+<!-- GALLERY -->
+
+<section class="gallery" id="gallery">
+
+    <h2 class="section-title">Our Work Gallery</h2>
+
+    <p class="section-subtitle">
+        A showcase of our creativity, beauty and attention to detail.
+    </p>
+
+    <div class="gallery-grid">
+
+        <div class="gallery-item">
+            <img src="images/nail1.jpg" alt="Nail design one">
+            <p>Nail Designs</p>
+        </div>
+
+        <div class="gallery-item">
+            <img src="images/nail2.jpg" alt="Nail design two">
+            <p>Nail Art</p>
+        </div>
+
+        <div class="gallery-item">
+            <img src="images/lash1.jpg" alt="Lash application one">
+            <p>Lash Applications</p>
+        </div>
+
+        <div class="gallery-item">
+            <img src="images/lash2.jpg" alt="Lash application two">
+            <p>Lash Styling</p>
+        </div>
+
+        <div class="gallery-item">
+            <img src="images/pedicure1.jpg" alt="Pedicure one">
+            <p>Pedicure</p>
+        </div>
+
+        <div class="gallery-item">
+            <img src="images/pedicure2.jpg" alt="Pedicure two">
+            <p>Foot Care</p>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- CLIENT EXPERIENCES -->
+
+<section class="testimonials" id="testimonials">
+
+    <h2 class="section-title">Client Experiences</h2>
+
+    <p class="section-subtitle">
+        Your satisfaction and trust mean everything to us.
+    </p>
+
+    <div class="testimonial-content">
+
+        <p>
+            Every appointment is an opportunity to create
+            something beautiful and provide an experience
+            worth remembering.
+        </p>
+
+        <p>
+            Have you enjoyed our services?
+            We would love to hear about your experience.
+        </p>
+
+        <a class="btn"
+           href="https://wa.me/2349134850676?text=Hello%20Favour%20Luxe%20Beauty%2C%20I%20would%20love%20to%20share%20my%20experience.">
+            Share Your Experience
+        </a>
+
+    </div>
+
+</section>
+
+<!-- BOOKING FORM -->
+
+<section class="booking" id="booking">
+
+    <h2 class="section-title">Book an Appointment</h2>
+
+    <p class="section-subtitle">
+        Complete the form below to request your preferred appointment.
+    </p>
+
+    <form class="booking-form" id="bookingForm">
+
+        <label for="name">Full Name</label>
+        <input
+            type="text"
+            id="name"
+            placeholder="Enter your full name"
+            required
+        >
+
+        <label for="phone">Phone Number</label>
+        <input
+            type="tel"
+            id="phone"
+            placeholder="Enter your phone number"
+            required
+        >
+
+        <label for="category">Service Category</label>
+
+        <select id="category" required>
+            <option value="">Select a category</option>
+            <option value="Nail Services">Nails</option>
+            <option value="Lash Services">Lashes</option>
+            <option value="Pedicure Services">Pedicure</option>
+        </select>
+
+        <label for="service">Choose Your Service</label>
+
+        <select id="service" required>
+            <option value="">Select a category first</option>
+        </select>
+
+        <label for="date">Preferred Appointment Date</label>
+        <input type="date" id="date" required>
+
+        <label for="time">Preferred Appointment Time</label>
+        <input type="time" id="time" required>
+
+        <label for="details">Additional Information (Optional)</label>
+
+        <textarea
+            id="details"
+            placeholder="Describe your preferred design or any additional requests..."
+        ></textarea>
+
+        <div class="booking-notice">
+
+            <strong>APPOINTMENT CONFIRMATION</strong>
+
+            <p>
+                Submitting this form does not automatically
+                confirm your appointment.
+            </p>
+
+            <p>
+                All booking requests are subject to availability.
+                Your appointment is only confirmed after receiving
+                personal confirmation from Favour Luxe Beauty
+                through WhatsApp.
+            </p>
+
+        </div>
+
+        <button type="submit" class="btn">
+            Submit Booking Request
+        </button>
+
+    </form>
+
+</section>
+
+<!-- CONTACT -->
+
+<section class="contact" id="contact">
+
+    <h2 class="section-title">Contact Favour Luxe Beauty</h2>
+
+    <p>
+        We look forward to welcoming you.
+        Contact us for enquiries and appointments.
+    </p>
+
+    <p>
+        <strong>WhatsApp:</strong>
+        <a href="https://wa.me/2349134850676">
+            +234 913 485 0676
+        </a>
+    </p>
+
+    <p>
+        <strong>TikTok:</strong>
+        <a href="https://www.tiktok.com/@ceo_of_flnails"
+           target="_blank">
+            @ceo_of_flnails
+        </a>
+    </p>
+
+    <p>
+        <strong>Location:</strong>
+        Lagos, Nigeria
+    </p>
+
+    <a href="https://wa.me/2349134850676"
+       target="_blank"
+       class="btn">
+        Chat With Us on WhatsApp
+    </a>
+
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+
+    <h3>FAVOUR LUXE BEAUTY</h3>
+
+    <p class="tagline">Elegance in every stroke ✨</p>
+
+    <p>Beauty. Creativity. Excellence.</p>
+
+    <p>
+        Lagos, Nigeria
+    </p>
+
+    <p>
+        © 2026 Favour Luxe Beauty. All Rights Reserved.
+    </p>
+
+</footer>
+
+<!-- FLOATING WHATSAPP BUTTON -->
+
+<a class="whatsapp-float"
+   href="https://wa.me/2349134850676"
+   target="_blank">
+    WhatsApp Us
+</a>
+
+<!-- BOOKING SYSTEM -->
+
+<script>
+
+const serviceOptions = {
+
+    "Nail Services": [
+        "Custom Detailed Sets - ₦20,000",
+        "Nail Art Design - ₦10,000",
+        "Complex Nail Art for Males - ₦6,000",
+        "Plain Gel Polish Sets - ₦6,000",
+        "Simple Nail Art for Males - ₦4,000",
+        "Male Manicure - ₦3,000",
+        "French Tips Set - ₦8,000",
+        "Acrylic Simple Design - ₦14,000",
+        "Luxury Charm Set - ₦11,500",
+        "Nail Remover & Nail Treatment - ₦2,000"
+    ],
+
+    "Pedicure Services": [
+        "Basic Pedicure - ₦8,000",
+        "Gel Pedicure - ₦11,000"
+    ],
+
+    "Lash Services": [
+        "Classic Set - ₦3,000",
+        "Cat-Eye Cluster Lashes - ₦4,000",
+        "Wispy Set - ₦5,500",
+        "Anime Set - ₦6,000",
+        "Hybrid Cluster Lashes - ₦7,000",
+        "Volume Cluster Lashes - ₦10,000"
+    ]
+
+};
+
+// DYNAMIC SERVICE SELECTION
+
+const categorySelect =
+    document.getElementById("category");
+
+const serviceSelect =
+    document.getElementById("service");
+
+categorySelect.addEventListener("change", function() {
+
+    const selectedCategory = this.value;
+
+    serviceSelect.innerHTML =
+        '<option value="">Choose your preferred service</option>';
+
+    const availableServices =
+        serviceOptions[selectedCategory] || [];
+
+    availableServices.forEach(function(service) {
+
+        const option = document.createElement("option");
+
+        option.value = service;
+        option.textContent = service;
+
+        serviceSelect.appendChild(option);
+
+    });
+
+});
+
+// PREVENT PAST APPOINTMENT DATES
+
+const dateInput = document.getElementById("date");
+
+const today = new Date();
+
+const localToday =
+    today.getFullYear() + "-" +
+    String(today.getMonth() + 1).padStart(2, "0") + "-" +
+    String(today.getDate()).padStart(2, "0");
+
+dateInput.min = localToday;
+
+// SEND BOOKING REQUEST TO WHATSAPP
+
+document.getElementById("bookingForm")
+.addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    const name =
+        document.getElementById("name").value.trim();
+
+    const phone =
+        document.getElementById("phone").value.trim();
+
+    const category =
+        document.getElementById("category").value;
+
+    const service =
+        document.getElementById("service").value;
+
+    const date =
+        document.getElementById("date").value;
+
+    const time =
+        document.getElementById("time").value;
+
+    const details =
+        document.getElementById("details").value.trim();
+
+    const message =
+
+`HELLO FAVOUR LUXE BEAUTY!
+
+I would like to request an appointment.
+
+CLIENT DETAILS
+
+Full Name: ${name}
+Phone Number: ${phone}
+
+BOOKING DETAILS
+
+Service Category: ${category}
+Selected Service: ${service}
+Preferred Date: ${date}
+Preferred Time: ${time}
+
+Additional Information:
+${details || "None"}
+
+I understand that this is a booking request only and that my appointment is subject to your personal confirmation.
+
+Thank you!`;
+
+    const whatsappURL =
+        "https://wa.me/2349134850676?text=" +
+        encodeURIComponent(message);
+
+    window.open(whatsappURL, "_blank");
+
+});
+
+</script>
+
+</body>
+</html>
+            
